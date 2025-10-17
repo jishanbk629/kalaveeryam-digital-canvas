@@ -1,16 +1,34 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Lock, ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import WatercolorParticles from "@/components/WatercolorParticles";
+import { signIn } from "@/lib/supabase";
+import { toast } from "sonner";
 
 const AdminLogin = () => {
-  const handleLogin = (e: React.FormEvent) => {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Will be connected to Supabase auth
-    console.log("Admin login attempted");
+    setLoading(true);
+
+    const { error } = await signIn(email, password);
+
+    setLoading(false);
+
+    if (error) {
+      toast.error("Invalid credentials");
+    } else {
+      toast.success("Logged in successfully");
+      navigate("/admin/dashboard");
+    }
   };
 
   return (
@@ -55,20 +73,37 @@ const AdminLogin = () => {
             {/* Login Form */}
             <form onSubmit={handleLogin} className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="password">Admin Password</Label>
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@kalaveeryam.com"
+                  className="h-12"
+                  required
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
                 <Input
                   id="password"
                   type="password"
-                  placeholder="Enter admin password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
                   className="h-12"
+                  required
                 />
               </div>
 
               <Button 
                 type="submit"
                 className="w-full h-12 gradient-primary text-primary-foreground hover:opacity-90 font-semibold text-lg"
+                disabled={loading}
               >
-                Access Portal
+                {loading ? "Signing in..." : "Access Portal"}
               </Button>
             </form>
 
