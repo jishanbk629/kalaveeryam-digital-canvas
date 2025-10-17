@@ -9,7 +9,7 @@ import WatercolorParticles from "@/components/WatercolorParticles";
 import { signIn } from "@/lib/supabase";
 import { toast } from "sonner";
 
-const AdminLogin = () => {
+const LoginPage = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +27,7 @@ const AdminLogin = () => {
       toast.error("Invalid credentials");
     } else {
       toast.success("Logged in successfully");
-      navigate("/admin/dashboard");
+      navigate("/");
     }
   };
 
@@ -64,10 +64,10 @@ const AdminLogin = () => {
               className="text-3xl font-bold text-center text-gradient mb-2"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Admin Portal
+              Login
             </h1>
             <p className="text-center text-muted-foreground mb-8">
-              Secure access for administrators only
+              Access your Kalaveeryam account
             </p>
 
             {/* Login Form */}
@@ -79,7 +79,7 @@ const AdminLogin = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@kalaveeryam.com"
+                  placeholder="sidra@kalaveeryam"
                   className="h-12"
                   required
                 />
@@ -103,21 +103,9 @@ const AdminLogin = () => {
                 className="w-full h-12 gradient-primary text-primary-foreground hover:opacity-90 font-semibold text-lg"
                 disabled={loading}
               >
-                {loading ? "Signing in..." : "Access Portal"}
+                {loading ? "Signing in..." : "Login"}
               </Button>
             </form>
-
-            {/* Security Notice */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="mt-8 p-4 bg-muted/50 rounded-lg"
-            >
-              <p className="text-sm text-muted-foreground text-center">
-                🔒 This area is restricted to authorized administrators only
-              </p>
-            </motion.div>
           </div>
         </motion.div>
       </div>
@@ -125,4 +113,4 @@ const AdminLogin = () => {
   );
 };
 
-export default AdminLogin;
+export default LoginPage;

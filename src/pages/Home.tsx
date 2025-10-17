@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Trophy, Users, Calendar, Award, Pencil } from "lucide-react";
+import { Trophy, Users, Calendar, Award, Pencil, LayoutDashboard } from "lucide-react";
 import NavigationCard from "@/components/NavigationCard";
 import LiveStatsCounter from "@/components/LiveStatsCounter";
 import WatercolorParticles from "@/components/WatercolorParticles";
@@ -29,11 +29,11 @@ const Home = () => {
       gradient: "gradient-secondary",
     },
     {
-      title: "Admin Portal",
-      description: "Manage teams, events, and results (Admin access)",
-      icon: Award,
-      href: "/admin",
-      gradient: "gradient-festival",
+      title: "Dashboard",
+      description: "View and manage your projects",
+      icon: LayoutDashboard,
+      href: "/dashboard",
+      gradient: "gradient-secondary",
     },
     {
       title: "Digital Canvas",
