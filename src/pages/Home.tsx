@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Trophy, Users, Calendar, Award } from "lucide-react";
+import { Trophy, Users, Calendar, Award, Pencil } from "lucide-react";
 import NavigationCard from "@/components/NavigationCard";
 import LiveStatsCounter from "@/components/LiveStatsCounter";
 import WatercolorParticles from "@/components/WatercolorParticles";
@@ -34,6 +34,13 @@ const Home = () => {
       icon: Award,
       href: "/admin",
       gradient: "gradient-festival",
+    },
+    {
+      title: "Digital Canvas",
+      description: "Unleash your creativity on our digital canvas",
+      icon: Pencil,
+      href: "/canvas",
+      gradient: "gradient-primary",
     },
   ];
 

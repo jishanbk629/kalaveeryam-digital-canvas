@@ -8,6 +8,7 @@ import Results from "./pages/Results";
 import Teams from "./pages/Teams";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
+import CanvasPage from "./pages/CanvasPage";
 import NotFound from "./pages/NotFound";
 import { useAuth } from "./hooks/useAuth";
 
@@ -27,6 +28,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/canvas" element={<CanvasPage />} />
           <Route path="/results" element={<Results />} />
           <Route path="/teams" element={<Teams />} />
           <Route path="/admin" element={<AdminLogin />} />
