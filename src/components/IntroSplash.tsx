@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "../assets/logo.png";
 
 interface IntroSplashProps {
   onComplete: () => void;
@@ -62,6 +63,14 @@ const IntroSplash = ({ onComplete }: IntroSplashProps) => {
 
         {/* Content Container */}
         <div className="relative z-10 text-center px-6">
+          <motion.img
+            src={logo}
+            alt="Kalaveeryam Logo"
+            className="h-24 mx-auto mb-6"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+          />
           {showText && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -71,6 +80,7 @@ const IntroSplash = ({ onComplete }: IntroSplashProps) => {
               <motion.h1
                 className="text-4xl md:text-6xl font-bold text-primary mb-4"
                 style={{ fontFamily: "'Playfair Display', serif" }}
+                data-testid="welcome-heading"
               >
                 {text.split("").map((char, index) => (
                   <motion.span

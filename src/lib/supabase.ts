@@ -58,3 +58,46 @@ export const logAdminAction = async (action: string, details: any) => {
     details,
   });
 };
+
+// Project helpers
+export const createProject = async (title: string, userId: string) => {
+  const { data, error } = await supabase
+    .from('projects')
+    .insert([{ title, user_id: userId }])
+    .select();
+  return { data, error };
+};
+
+export const saveProject = async (projectId: string, canvasData: any) => {
+  const { data, error } = await supabase
+    .from('projects')
+    .update({ canvas_data: canvasData, updated_at: new Date().toISOString() })
+    .eq('id', projectId)
+    .select();
+  return { data, error };
+};
+
+export const getProjectsByUser = async (userId: string) => {
+  const { data, error } = await supabase
+    .from('projects')
+    .select('*')
+    .eq('user_id', userId);
+  return { data, error };
+};
+
+// Brush preset helpers
+export const createBrushPreset = async (userId: string, name: string, settings: any) => {
+  const { data, error } = await supabase
+    .from('brush_presets')
+    .insert([{ user_id: userId, name, brush_settings: settings }])
+    .select();
+  return { data, error };
+};
+
+export const getBrushPresetsByUser = async (userId: string) => {
+  const { data, error } = await supabase
+    .from('brush_presets')
+    .select('*')
+    .eq('user_id', userId);
+  return { data, error };
+};
