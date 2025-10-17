@@ -41,7 +41,16 @@ Welcome to the Kalaveeryam Digital Canvas, a modern and intuitive digital art pl
 
 ### Production Setup
 
-Instructions for deploying the application to a production environment will be added soon.
+To deploy the application to a production environment, you can use a static hosting provider like Vercel, Netlify, or GitHub Pages.
+
+1.  **Build the application:**
+    ```sh
+    npm run build
+    ```
+    This will create a `dist` directory with the production-ready files.
+
+2.  **Deploy the `dist` directory:**
+    Follow the instructions for your hosting provider to deploy the `dist` directory.
 
 ## 🎨 Branding
 
